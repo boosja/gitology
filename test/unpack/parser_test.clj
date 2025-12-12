@@ -42,7 +42,8 @@
 
 (deftest ->txes-test
   (testing "parses a list of commits"
-    (is (= (parser/->txes {:repo/id "boosja/gitology"
+    (is (= (parser/->txes {:db/id "boosja/gitology"
+                           :repo/id "boosja/gitology"
                            :repo/name "gitology"
                            :repo/owner ""}
              [["25311dbd25b4a20833a387e39c3bd9ca5e90baac"
