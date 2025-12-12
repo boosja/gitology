@@ -1,6 +1,5 @@
 (ns gitology.ingest
   (:require [clojure.java.io :as io]
-            [datomic.api :as d]
             [gitology.runtime :as runtime]
             [unpack.core :as unpack]))
 
