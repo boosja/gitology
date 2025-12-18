@@ -1,4 +1,4 @@
-(ns gitology.aggregation
+(ns gitology.aggregate
   (:require [datomic.api :as d]
             [gitology.commit :as commit]))
 
