@@ -1,5 +1,7 @@
 (ns gitology.dev
-  (:require [gitology.core :as tavlen]
+  (:require [clojure.java.io :as io]
+            [gitology.core :as tavlen]
+            [gitology.ingest :as ingest]
             [gitology.runtime :as runtime]
             [powerpack.dev :as dev]))
 
@@ -7,6 +9,11 @@
 
 (defmethod dev/configure! :default []
   tavlen/config)
+
+(defn update-repos []
+  (let [repos (read-string (slurp (io/file "content/repositories.edn")))]
+    (doall (pmap ingest/unpack-repo repos))
+    (println (str "Done updating " (count repos) " repos!"))))
 
 (comment ;; s-:
 
@@ -17,6 +24,8 @@
   (dev/reset)
 
   (dev/get-app)
+
+  (update-repos)
 
   )
 
