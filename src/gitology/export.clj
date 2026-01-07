@@ -2,6 +2,6 @@
   (:require [gitology.core :as tavlen]
             [powerpack.export :as export]))
 
-(defn ^:export export! [& args]
+(defn ^:export export! [& _args]
   (-> tavlen/config
       export/export!))
