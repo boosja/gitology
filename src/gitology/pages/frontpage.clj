@@ -1,4 +1,4 @@
-(ns gitology.frontpage
+(ns gitology.pages.frontpage
   (:require [datomic.api :as d]
             [gitology.author :as author]
             [gitology.charts.author :as author-charts]

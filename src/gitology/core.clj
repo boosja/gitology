@@ -1,6 +1,6 @@
 (ns gitology.core
-  (:require [gitology.frontpage :as frontpage]
-            [gitology.ingest :as ingest]
+  (:require [gitology.ingest :as ingest]
+            [gitology.pages.frontpage :as frontpage]
             [gitology.pages.repo :as repo]))
 
 (defn html [body]
